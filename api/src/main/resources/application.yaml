@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/taskflowdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456789
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+taskflow:
+  environment: Desarrollo Local (MySQL)
+  max-tasks: 100
+  stats:
+    enabled: true
+  security:
+    jwt:
+      secret: ClaveSecretaSuperSeguraParaTaskFlowApi2026!
+      expiration-ms: 28800000 # 8 horas
