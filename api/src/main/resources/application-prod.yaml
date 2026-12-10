@@ -21,4 +21,6 @@ taskflow:
   environment: Produccion (Render + Layerbase MariaDB)
   security:
     jwt:
-      secret:
+      secret: ${JWT_SECRET}
+    cors:
+      allowed-origins: https://taskflow-api-prod-xrn9.onrender.com,http://localhost
